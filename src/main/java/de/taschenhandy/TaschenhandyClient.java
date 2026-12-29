@@ -114,7 +114,7 @@ public class TaschenhandyClient implements ClientModInitializer {
             if (k == o.keyShift && o.toggleCrouch().get() || k == o.keySprint && o.toggleSprint().get()) continue;
             InputConstants.Key key = KeyMappingHelper.getBoundKeyOf(k);
             if (key.getType() == InputConstants.Type.KEYBOARD && key.getValue() >= 0) {
-                InputConstants.isKeyDown(key.getValue())
+                k.setDown(InputConstants.isKeyDown(key.getValue()));
             }
         }
     }
