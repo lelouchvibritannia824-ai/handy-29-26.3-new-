@@ -185,7 +185,7 @@ public final class Phone {
     private static void openCall(String url) {
         if (url.startsWith("https://discord.com/channels/")) {
             Minecraft mc = Minecraft.getInstance();
-            ConfirmLinkScreen.confirmLinkNow(mc.gui.screen(), url);
+         ConfirmLinkScreen.confirmLinkNow(mc.gui.screen(), java.net.URI.create(url));
         }
     }
 
@@ -778,7 +778,7 @@ public final class Phone {
             key(c, L.t("Profilbild speichern", "Save picture"), 4, 130, 92, 13, GREEN, Phone::saveSkin);
         }
         key(c, L.t("Website oeffnen", "Open website"), 4, 146, 92, 13, 0xFF334155,
-                () -> ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().gui.screen(), WEB));
+          () -> ConfirmLinkScreen.confirmLinkNow(Minecraft.getInstance().gui.screen(), java.net.URI.create(WEB)));
         if (Net.note.isEmpty()) c.small("Publisher: Entlein14", 17, 164, 0xFF60A5FA);
         else c.text(fit(Net.note, W - 6), 3, H - 9, 0xFFFDE047);
     }
